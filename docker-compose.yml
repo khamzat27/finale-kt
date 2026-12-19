@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: my_web_app
+    ports:
+      - "8080:80"
+  checker:
+    image: curlimages/curl:latest
+    container_name: my_checker
+    depends_on:
+      - web
+    command: ["sh", "-c", "sleep 3 && curl -I http://web:80 && tail -f /dev/null"]
